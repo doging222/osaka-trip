@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오사카 4박 5일 연말연시 여행 일정표 (2026.12.29 ~ 2027.01.02)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            ink: '#1F2421',
+            terracotta: '#C85A32',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1F2421;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Hide scrollbar for horizontal tab bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans selection:bg-rose-100 selection:text-rose-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
+
+  <!-- Main Wrapper -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24">
+
+    <!-- Top Header & Trip Info Card -->
+    <header class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-5 sm:p-7 mb-6 relative overflow-hidden">
+      <!-- Subtle decorative accent -->
+      <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-rose-100/60 via-amber-50/40 to-transparent rounded-bl-full pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <!-- Top Status & Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-100 text-xs font-medium text-stone-700">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="sync-text">동기화 연결 중...</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-share-link" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 active:scale-[0.98] text-white text-xs sm:text-sm font-medium transition shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              링크 복사(공유)
+            </button>
+            <button id="btn-export-html" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 text-xs sm:text-sm font-medium transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              현재 일정 HTML 저장
+            </button>
+            <button id="btn-reset-trip" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-stone-600 hover:text-rose-700 border border-stone-200 text-xs sm:text-sm font-medium transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              초기화
+            </button>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <div class="mb-5">
+          <p class="text-xs font-semibold tracking-widest uppercase text-rose-600 mb-1">OSAKA WINTER TRAVEL GUIDE</p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+            오사카 4박 5일 연말연시 여행
+          </h1>
+          <p class="text-sm sm:text-base text-stone-500 mt-1 font-medium">
+            2026.12.29 (화) ~ 2027.01.02 (토) · 100엔 = 825원 (500원 올림 기준)
+          </p>
+        </div>
+
+        <!-- Flight & Hotel Info Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Flight Card -->
+          <div class="bg-stone-50/90 rounded-2xl p-4 border border-stone-200/70">
+            <div class="flex items-center gap-2 text-xs font-bold text-stone-500 uppercase tracking-wider mb-2.5">
+              <span>✈️</span> 항공편 정보 (티웨이항공)
+            </div>
+            <div class="space-y-2 text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-semibold shrink-0">가는 편</span>
+                <span class="font-semibold text-stone-800 text-right">12/29(화) 대구 16:55 → 오사카 18:15 <span class="text-stone-400 font-normal">(TW313)</span></span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-xs font-semibold shrink-0">오는 편</span>
+                <span class="font-semibold text-stone-800 text-right">1/2(토) 오사카 12:55 → 대구 14:25 <span class="text-stone-400 font-normal">(TW316)</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotel Card -->
+          <div class="bg-stone-50/90 rounded-2xl p-4 border border-stone-200/70 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 text-xs font-bold text-stone-500 uppercase tracking-wider">
+                  <span>🏨</span> 숙소 정보 (4박)
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=JR+West+Group+Via+Inn+Prime+Shinsaibashi+Yotsubashi" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline underline-offset-2">
+                  구글맵 보기
+                </a>
+              </div>
+              <p class="font-bold text-stone-900 text-sm sm:text-base">
+                JR 웨스트 그룹 비아 인 프라임 신사이바시 요츠바시
+              </p>
+              <p class="text-xs sm:text-sm text-stone-600 mt-1">
+                요쓰바시역 2번 출구 도보 1분 · 신사이바시역 도보 5분
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Navigation Tabs -->
+    <nav class="sticky top-2 z-30 mb-6">
+      <div class="bg-white/90 backdrop-blur-md rounded-2xl shadow-sm border border-stone-200/80 p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar" id="tabs-container">
+        <!-- Tabs rendered by JS -->
+      </div>
+    </nav>
+
+    <!-- Main Content Area (Timeline or Budget View) -->
+    <main id="main-content" class="space-y-8">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: Search & Edit / Add Place Modal
+       ========================================================= -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden border border-stone-200 my-auto">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
+        <div>
+          <h2 id="modal-title" class="text-lg font-bold text-stone-900">장소 검색 및 일정 수정</h2>
+          <p class="text-xs text-stone-500 mt-0.5">오사카 장소를 검색해 선택하면 메뉴·가격·영업정보가 자동으로 채워집니다.</p>
+        </div>
+        <button id="btn-close-modal" type="button" class="p-2 rounded-xl hover:bg-stone-200/70 text-stone-500 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Place Search Section -->
+        <div class="bg-rose-50/60 border border-rose-200/70 rounded-2xl p-4">
+          <label for="place-search-input" class="block text-xs font-bold text-rose-800 uppercase tracking-wider mb-2">
+            🔍 오사카 장소 검색 (한국어 / 일본어 / 영어)
+          </label>
+          <div class="flex gap-2">
+            <input id="place-search-input" type="text" placeholder="예: 아라비카 커피, 하브스 우메다, 모토무라 규카츠, 하루카스 300" class="flex-1 px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            <button id="btn-run-search" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition shrink-0 flex items-center gap-1.5">
+              <span>검색</span>
+            </button>
+          </div>
+
+          <!-- Search Status / Loading -->
+          <div id="search-status" class="hidden mt-3 text-xs text-rose-700 font-medium flex items-center gap-2">
+            <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+            <span id="search-status-text">오사카 장소 정보를 검색하고 있습니다...</span>
+          </div>
+
+          <!-- Search Results List -->
+          <div id="search-results" class="mt-3 space-y-2 hidden"></div>
+        </div>
+
+        <!-- Edit Form -->
+        <form id="item-form" class="space-y-4">
+          <input type="hidden" id="form-day-index" />
+          <input type="hidden" id="form-item-id" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-stone-600 mb-1">장소명 *</label>
+              <input id="form-name" type="text" required placeholder="장소 이름" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">시간 *</label>
+              <input id="form-time" type="text" required placeholder="예: 14:00~16:00" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">카테고리</label>
+              <select id="form-category" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-stone-400">
+                <option value="맛집">맛집</option>
+                <option value="감성 카페">감성 카페</option>
+                <option value="관광·사진">관광·사진</option>
+                <option value="쇼핑">쇼핑</option>
+                <option value="이동·숙소">이동·숙소</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">연말연시 영업 상태 배지</label>
+              <input id="form-status" type="text" placeholder="예: 1/1 영업 확정, 정상 영업, 당일 확인" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">교통비 (원, 0원이면 비움)</label>
+              <input id="form-transport" type="number" min="0" step="500" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">입장료 (원, 0원이면 비움)</label>
+              <input id="form-admission" type="number" min="0" step="500" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">예상 식비/카페비 (원)</label>
+              <input id="form-food" type="number" min="0" step="500" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">추천 매장 · 대표 메뉴 및 가격 (원화)</label>
+            <textarea id="form-menus" rows="2" placeholder="예: 바스크 치즈케이크+음료 세트 12,000원, 커피 5,000원~6,500원" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">메모 / 이동 팁</label>
+            <textarea id="form-memo" rows="2" placeholder="이동 경로, 예약 팁, 포토스팟 등" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">구글맵 검색어</label>
+            <input id="form-map-query" type="text" placeholder="구글맵에서 열릴 장소명 또는 주소" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400" />
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 sm:px-6 py-4 border-t border-stone-100 bg-stone-50/70 flex items-center justify-end gap-2.5">
+        <button id="btn-cancel-modal" type="button" class="px-4 py-2.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-100 text-stone-700 text-sm font-semibold transition">
+          취소
+        </button>
+        <button id="btn-save-modal" type="button" class="px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition shadow-sm">
+          저장 및 실시간 반영
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: Custom Confirm Modal (No browser confirm/alert)
+       ========================================================= -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 border border-stone-200">
+      <h3 id="confirm-title" class="text-lg font-bold text-stone-900 mb-2">확인</h3>
+      <p id="confirm-message" class="text-sm text-stone-600 mb-6 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="btn-confirm-cancel" type="button" class="px-4 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-100 text-stone-700 text-sm font-semibold transition">
+          취소
+        </button>
+        <button id="btn-confirm-ok" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: Place & Food Photo Gallery Modal
+       ========================================================= -->
+  <div id="photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden border border-stone-200 my-auto">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/80">
+        <div class="min-w-0 pr-2">
+          <div class="flex items-center gap-2 mb-0.5">
+            <span id="photo-modal-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold border bg-rose-100 text-rose-800 border-rose-200">카테고리</span>
+            <span id="photo-modal-time" class="text-xs font-semibold text-stone-400">시간</span>
+          </div>
+          <h2 id="photo-modal-title" class="text-base sm:text-lg font-extrabold text-stone-900 truncate">장소 · 음식 사진 미리보기</h2>
+        </div>
+        <button id="btn-close-photo-modal" type="button" class="p-2 rounded-xl hover:bg-stone-200/70 text-stone-500 transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Photo Sub-Tabs -->
+      <div class="px-5 sm:px-6 pt-3 pb-2 border-b border-stone-100 bg-white flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" data-photo-tab="all" class="photo-subtab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-900 text-white transition shrink-0">
+          전체 보기
+        </button>
+        <button type="button" data-photo-tab="place" class="photo-subtab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 transition shrink-0">
+          🏛️ 장소 & 포토존 사진
+        </button>
+        <button type="button" data-photo-tab="food" class="photo-subtab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 transition shrink-0">
+          🍽️ 대표 음식 & 디저트 사진
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="photo-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 sm:px-6 py-3.5 border-t border-stone-100 bg-stone-50/70 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-stone-400">실제 방문자 최신 사진은 아래 구글 지도/검색 버튼으로 확인하세요.</span>
+        <button id="btn-footer-close-photo" type="button" class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-semibold transition shrink-0">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION SCRIPT (ESM: Firebase + Gemini + UI Logic)
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CURATED PHOTO ASSETS & INITIAL DEFAULT TRIP DATA
+    // =========================================================================
+    const PHOTO_LIBRARY = {
+      'd1-1': {
+        placeImg: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '오사카 난바·신사이바시 도심 거리 및 요쓰바시역 인근 호텔 외관 분위기',
+        foodImg: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '간사이 공항에서 난카이 전철(공항급행·라피트) 이동 후 편의점 야식·음료 타임',
+        foodQuery: '오사카 난바 편의점 야식 간식'
+      },
+      'd1-2': {
+        placeImg: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '화려한 네온사인이 빛나는 도톤보리 강변 및 호젠지 요코초 돌바닥 야간 산책로',
+        foodImg: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '진한 돈코츠 육수의 이치란 라멘 & 겉바속촉 쿠레오루 도톤보리 타코야키·오코노미야키',
+        foodQuery: '이치란 라멘 도톤보리 쿠레오루 타코야키'
+      },
+      'd2-1': {
+        placeImg: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '오사카 메트로 요쓰바시선 및 JR 유메사키선 환승 이동 풍경',
+        foodImg: 'https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '오픈런 전 간편하게 챙기는 일본 편의점 삼각김밥·샌드위치 아침 식사',
+        foodQuery: '일본 편의점 삼각김밥 계란샌드위치'
+      },
+      'd2-2': {
+        placeImg: 'https://images.unsplash.com/photo-1624601573012-efb68931cc8f?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '유니버설 스튜디오 재팬 슈퍼 닌텐도 월드 & 해리 포터 호그와트 성 포토존',
+        foodImg: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '키노피오 카페 마리오 버거·슈퍼 버섯 피자 볼 & 스리 브룸스틱스 버터맥주·플레이트',
+        foodQuery: '유니버설 스튜디오 재팬 키노피오 카페 버터맥주'
+      },
+      'd2-3': {
+        placeImg: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '신사이바시역 인근 숯불 화로 구이 전문점 야키니쿠 리키마루 매장 내부',
+        foodImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '마블링 가득한 일본산 소고기 우설·갈비·안창살 야키니쿠 무한리필 한 상',
+        foodQuery: '야키니쿠 리키마루 신사이바시 메뉴'
+      },
+      'd3-1': {
+        placeImg: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '연말 현지인 장보기 열기로 활기찬 오사카의 부엌 구로몬 시장 아케이드',
+        foodImg: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '마구로야 쿠로긴 참치 뱃살 덮밥(오토로동) & 니시카와 선어점 왕가리비 버터구이·성게알',
+        foodQuery: '구로몬 시장 마구로야 쿠로긴 가리비 구이'
+      },
+      'd3-2': {
+        placeImg: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '츠텐카쿠 타워와 대형 복어·꼬치 간판이 어우러진 신세카이 본통 레트로 포토스팟',
+        foodImg: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '쿠시카츠 다루마 신세카이 총본점의 바삭한 수제 꼬치튀김 세트와 시원한 생맥주',
+        foodQuery: '쿠시카츠 다루마 신세카이 총본점'
+      },
+      'd3-3': {
+        placeImg: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '나카자키초 목조 가옥 골목과 붉은 벽돌·우드 감성의 블루보틀 커피 우메다 차야마치 2층 라운지',
+        foodImg: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '싱글 오리진 핸드드립 라떼아트와 갓 구운 리에주 와플·티라미수 디저트',
+        foodQuery: '블루보틀 우메다 차야마치 카페 와플'
+      },
+      'd3-4': {
+        placeImg: 'https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '해발 173m 루프탑 야외 회랑에서 내려다보는 오사카 도심 360도 파노라마 야경',
+        foodImg: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '공중정원 40층 스카이 라운지에서 야경과 함께 즐기는 스파클링 음료·디저트',
+        foodQuery: '우메다 스카이빌딩 공중정원 야경'
+      },
+      'd3-5': {
+        placeImg: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '연말 밤 활기찬 우메다 한큐히가시도리 상점가 거리',
+        foodImg: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '이치란 우메다한큐히가시도리점 비법 매운 소스 돈코츠 라멘 & 반숙 염장 계란',
+        foodQuery: '이치란 우메다한큐히가시도리점 라멘'
+      },
+      'd4-1': {
+        placeImg: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '신사이바시·아메리카무라 트렌디한 스트리트와 캐주얼 식당 외관',
+        foodImg: 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '카무쿠라 라멘의 달큰한 배추 육수 오이시이 라멘 & 규카츠 모토무라 미디엄 레어 규카츠',
+        foodQuery: '카무쿠라 라멘 신사이바시 규카츠 모토무라'
+      },
+      'd4-2': {
+        placeImg: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '북유럽 미니멀 우드 톤의 SÖT COFFEE ROASTER & 감각적인 로컬 로스터리 릴로 커피',
+        foodImg: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
+        foodCaption: 'SÖT COFFEE 시그니처 꾸덕 바스크 치즈케이크 세트 & 티 라운지 파운틴 애프터눈 케이크',
+        foodQuery: 'SOT COFFEE ROASTER 신사이바시 바스크 치즈케이크'
+      },
+      'd4-3': {
+        placeImg: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '움직이는 초대형 대게 간판으로 유명한 카니도라쿠 도톤보리 본점 외관',
+        foodImg: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '대기수산 회전초밥의 신선한 제철 스시 접시 & 카니도라쿠 대게 회·숯불구이·전골 코스',
+        foodQuery: '카니도라쿠 도톤보리 본점 대기수산 회전초밥'
+      },
+      'd4-4': {
+        placeImg: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '도톤보리 강변 대관람차가 보이는 24시간 돈키호테 도톤보리점 외관',
+        foodImg: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '로이스 생초콜릿, 곤약젤리, 이치란 봉지라멘, 동전파스·휴족시간 인기 쇼핑 리스트',
+        foodQuery: '오사카 돈키호테 쇼핑 리스트 과자'
+      },
+      'd5-1': {
+        placeImg: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '아침 햇살 속 요쓰바시선·난바역 체크아웃 이동 길',
+        foodImg: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '난바역 이동 전 모닝 커피와 갓 구운 크루아상·샌드위치',
+        foodQuery: '난바역 모닝 카페 베이커리'
+      },
+      'd5-2': {
+        placeImg: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '난카이 난바역에서 간사이 국제공항 제1터미널로 향하는 특급 라피트·공항급행',
+        foodImg: 'https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '열차 탑승 전 구매하는 에키벤(역 도시락)과 일본 자판기 음료',
+        foodQuery: '난카이 난바역 에키벤 도시락'
+      },
+      'd5-3': {
+        placeImg: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80',
+        placeCaption: '간사이 국제공항 제1터미널 출국장 및 탑승 게이트 풍경',
+        foodImg: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80',
+        foodCaption: '간사이 공항 면세점 로이스 초콜릿, 도쿄바나나, 시로이 코이비토 기념품',
+        foodQuery: '간사이 공항 면세점 로이스 도쿄바나나'
+      }
+    };
+
+    const CATEGORY_DEFAULT_PHOTOS = {
+      '감성 카페': {
+        placeImg: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80',
+        foodImg: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80'
+      },
+      '맛집': {
+        placeImg: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80',
+        foodImg: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80'
+      },
+      '관광·사진': {
+        placeImg: 'https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80',
+        foodImg: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80'
+      },
+      '쇼핑': {
+        placeImg: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80',
+        foodImg: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80'
+      },
+      '이동·숙소': {
+        placeImg: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=900&q=80',
+        foodImg: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80'
+      }
+    };
+
+    const DEFAULT_TRIP_DATA = {
+      airportExpressMode: 'express', // 'express' (공항급행 8,500원) or 'rapit' (라피트 12,500원)
+      days: [
+        {
+          dayNum: 1,
+          dateLabel: '12/29 (화)',
+          title: '도착 및 도톤보리 심야 영업 맛집 투어',
+          items: [
+            {
+              id: 'd1-1',
+              time: '18:15~20:30',
+              name: '간사이 공항 → 비아 인 프라임 신사이바시 요츠바시 체크인',
+              category: '이동·숙소',
+              status: '정상 운영',
+              transportCost: 10500,
+              admissionCost: 0,
+              foodCost: 0,
+              menus: '',
+              memo: '난카이 공항급행 8,500원 또는 라피트 12,500원 → 난바역 환승 → 요쓰바시역 2,000원 / 총 10,500원~14,500원',
+              mapQuery: 'Via Inn Prime Shinsaibashi Yotsubashi Osaka'
+            },
+            {
+              id: 'd1-2',
+              time: '20:30~23:00',
+              name: '도톤보리·호젠지 요코초 산책 및 심야 식사',
+              category: '맛집',
+              status: '24시간·심야 영업',
+              transportCost: 0,
+              admissionCost: 0,
+              foodCost: 15000,
+              menus: '이치란 라멘 도톤보리점 별관(1인석 24시간·테이블석 23:00 마감 / 천연 돈코츠 라멘 8,500원~10,000원, 토핑 추가 11,000원~12,500원), 쿠레오루 도톤보리점(연중무휴 11:00~23:30 L.O.22:30 / 타코야키 8알 6,500원, 오코노미야키 8,000원)',
+              memo: '글리코상 간판 교체 중이므로 네온사인이 예쁜 호젠지 요코초 감성 산책 추천',
+              mapQuery: 'Hozenji Yokocho Osaka'
+            }
+          ]
+        },
+        {
+          dayNum: 2,
+          dateLabel: '12/30 (수)',
+          title: '유니버설 스튜디오 재팬(USJ) 올인원',
+          items: [
+            {
+              id: 'd2-1',
+              time: '07:30~08:30',
+              name: '숙소 → 유니버설시티역 이동',
+              category: '이동·숙소',
+              status: '정상 운영',
+              transportCost: 7000,
+              admissionCost: 0,
+              foodCost: 0,
+              menus: '',
+              memo: '요쓰바시역 → 니시우메다역 도보 환승 → 오사카역 → JR 유메사키선 (편도 3,500원 / 왕복 7,000원)',
+              mapQuery: 'Universal-City Station Osaka'
+            },
+            {
+              id: 'd2-2',
+              time: '08:30~20:00',
+              name: '유니버설 스튜디오 재팬(USJ) 종일 이용',
+              category: '관광·사진',
+              status: '12/30 정상 운영',
+              transportCost: 0,
+              admissionCost: 0,
+              foodCost: 25000,
+              menus: '키노피오 카페(입장 직후 QR 대기 예약 필수 / 슈퍼 버섯 피자 볼 13,500원, 마리오 버거 19,000원, 티라미수 7,000원), 스리 브룸스틱스(피쉬 앤 칩스 18,500원, 로스트 비프 플레이트 22,500원, 버터맥주 7,000원~7,500원)',
+              memo: '12/31은 저녁 7시 이후 카운트다운 패스 전용이라 이날 종일권 이용이 최적 (입장권 사전 예매 별도)',
+              mapQuery: 'Universal Studios Japan'
+            },
+            {
+              id: 'd2-3',
+              time: '20:30~22:30',
+              name: '야키니쿠 리키마루 신사이바시점',
+              category: '맛집',
+              status: '12/30 정상·예약 필수',
+              transportCost: 0,
+              admissionCost: 0,
+              foodCost: 37500,
+              menus: '프리미엄 무한리필 코스 33,000원~41,500원 (단품 시 인당 25,000원~37,500원)',
+              memo: '16:00~24:00 영업 (12/31~1/1은 휴무지만 12/30은 정상 영업, 사전 예약 권장)',
+              mapQuery: 'Yakiniku Rikimaru Shinsaibashi'
+            }
+          ]
+        },
+        {
+          dayNum: 3,
+          dateLabel: '12/31 (목)',
+          title: '남부→북부 일직선 맛집·사진 스팟 & 감성 카페 투어',
+          items: [
+            {
+              id: 'd3-1',
+              time: '10:00~12:00',
+              name: '구로몬 시장 먹거리 투어',
+              category: '맛집',
+              status: '연말 대목 정상 영업',
+              transportCost: 2000,
+              admissionCost: 0,
+              foodCost: 25000,
+              menus: '마구로야 쿠로긴(참치 뱃살 덮밥 21,000원~29,000원, 초밥 8,500원~15,000원), 니시카와 선어점(왕가리비 버터구이 7,000원~8,500원, 성게알 12,500원~21,000원), 이시바시 식품(어묵 꼬치 1,500원~2,500원)',
+              memo: '요쓰바시역 → 난바역 환승 → 닛폰바시역. 12/31 오전이 현지인 장보기로 가장 활기참',
+              mapQuery: 'Kuromon Ichiba Market Osaka'
+            },
+            {
+              id: 'd3-2',
+              time: '12:30~15:00',
+              name: '신세카이 & 츠텐카쿠 사진 스팟 & 점심',
+              category: '관광·사진',
+              status: '낮 방문 안전',
+              transportCost: 2000,
+              admissionCost: 0,
+              foodCost: 18000,
+              menus: '쿠시카츠 다루마 신세카이 총본점(신세카이 세트 14,000원, 단품 꼬치 1,500원~2,500원, 생맥주 5,000원)',
+              memo: '도보 15~20분 또는 에비스초역 1정거장(2,000원). 츠텐카쿠 본통 입구 정면 포토스팟',
+              mapQuery: 'Shinsekai Tsutenkaku Osaka'
+            },
+            {
+              id: 'd3-3',
+              time: '15:30~18:00',
+              name: '나카자키초 레트로 골목 & 블루보틀 커피 우메다 차야마치 카페',
+              category: '감성 카페',
+              status: '당일 단축 확인',
+              transportCost: 2000,
+              admissionCost: 0,
+              foodCost: 12000,
+              menus: '블루보틀 커피 우메다 차야마치 카페(붉은 벽돌·우드 2층 감성 라운지 / 커피·음료 5,000원~6,500원, 와플·티라미수 디저트 5,000원~7,000원)',
+              memo: '도부쓰엔마에역 → 나카자키초역. 목조가옥·빈티지 골목 사진 촬영 후 도보 5~7분 거리 차야마치 이동 (여자친구 취향 핵심 코스 1)',
+              mapQuery: 'Blue Bottle Coffee Umeda Chayamachi Cafe'
+            },
+            {
+              id: 'd3-4',
+              time: '18:30~21:00',
+              name: '우메다 스카이빌딩 공중정원 전망대',
+              category: '관광·사진',
+              status: '연중무휴',
+              transportCost: 0,
+              admissionCost: 16500,
+              foodCost: 0,
+              menus: '',
+              memo: '09:30~22:30 (최종 입장 22:00). 오사카 연말 야경 감상',
+              mapQuery: 'Umeda Sky Building Kuchu Teien Observatory'
+            },
+            {
+              id: 'd3-5',
+              time: '21:30~23:30',
+              name: '이치란 우메다한큐히가시도리점 & 숙소 복귀',
+              category: '맛집',
+              status: '심야 영업',
+              transportCost: 2000,
+              admissionCost: 0,
+              foodCost: 10000,
+              menus: '천연 돈코츠 라멘 8,500원~10,000원',
+              memo: '익일 06:00까지 영업. 식사 후 니시우메다역 → 요쓰바시역 환승 없이 직행',
+              mapQuery: 'Ichiran Umeda Hankyu Higashidori'
+            }
+          ]
+        },
+        {
+          dayNum: 4,
+          dateLabel: '1/1 (금)',
+          title: '호리에·신사이바시 감성 카페 투어 → 도톤보리 저녁·쇼핑',
+          items: [
+            {
+              id: 'd4-1',
+              time: '11:00~13:00',
+              name: '신사이바시·아메리카무라 점심 식사',
+              category: '맛집',
+              status: '연중무휴·당일 확인',
+              transportCost: 0,
+              admissionCost: 0,
+              foodCost: 12000,
+              menus: '카무쿠라 라멘 신사이바시점(연중무휴 / 오이시이 라멘 7,500원, 차슈 반숙계란 라멘 9,500원), 규카츠 모토무라 니시신사이바시점(1/1 당일 구글맵 확인 / 규카츠 정식 130g 13,500원~16,000원)',
+              memo: '숙소 도보 5~10분 거리에서 점심 해결 (중복 이동 방지)',
+              mapQuery: 'Kamukura Shinsaibashi Osaka'
+            },
+            {
+              id: 'd4-2',
+              time: '13:00~16:30',
+              name: '미나미센바·아메리카무라 감성 카페 투어',
+              category: '감성 카페',
+              status: '1/1 영업 확정',
+              transportCost: 0,
+              admissionCost: 0,
+              foodCost: 14000,
+              menus: 'SÖT COFFEE ROASTER 신사이바시점(1/1 08:00~16:00 영업 확정, 15:00 이전 방문 권장 / 북유럽 미니멀 감성, 바스크 치즈케이크+음료 세트 12,000원, 커피 5,000원~6,500원), 릴로 커피 로스터즈(1/1 영업 유력 / 아메리카노·라떼 5,000원~6,000원, 필터 커피 5,500원~8,500원), 티 라운지 파운틴(호텔 닛코 오사카 1층, 1/1 10:00~18:30 영업 확정 / 케이크+음료 세트 15,000원~17,500원)',
+              memo: '여자친구 취향 핵심 코스 2! SÖT COFFEE는 16시 마감이므로 15시 전 방문 필수',
+              mapQuery: 'SOT COFFEE ROASTER Shinsaibashi Osaka'
+            },
+            {
+              id: 'd4-3',
+              time: '17:00~19:00',
+              name: '도톤보리 저녁 식사',
+              category: '맛집',
+              status: '1/1 영업 확정·예약',
+              transportCost: 0,
+              admissionCost: 0,
+              foodCost: 25000,
+              menus: '대기수산 회전초밥 도톤보리점(연중무휴 / 접시당 1,500원~5,500원, 인당 16,500원~25,000원), 카니도라쿠 도톤보리 본점(1/1 11:00~21:00 단축 영업 확정, 본점 사전 예약 필수·중점/동점 휴무 / 대게 코스 45,500원~74,500원대)',
+              memo: '카니도라쿠 이용 시 반드시 도톤보리 \'본점\'으로 사전 예약',
+              mapQuery: 'Kani Doraku Dotonbori Main Branch'
+            },
+            {
+              id: 'd4-4',
+              time: '19:00~22:00',
+              name: '돈키호테 도톤보리점 기념품 쇼핑',
+              category: '쇼핑',
+              status: '24시간 연중무휴',
+              transportCost: 0,
+              admissionCost: 0,
+              foodCost: 0,
+              menus: '로이스·곤약젤리·동전파스·휴족시간·위스키 등 (약 41,500원 이상 구매 시 면세 10% 적용)',
+              memo: '1/1 백화점 휴무 및 마쓰모토 키요시 단축 가능성 대비 돈키호테 일괄 쇼핑 추천',
+              mapQuery: 'Don Quijote Dotonbori Osaka'
+            }
+          ]
+        },
+        {
+          dayNum: 5,
+          dateLabel: '1/2 (토)',
+          title: '귀국',
+          items: [
+            {
+              id: 'd5-1',
+              time: '09:00~09:30',
+              name: '숙소 체크아웃 → 난바역 이동',
+              category: '이동·숙소',
+              status: '정상 운영',
+              transportCost: 2000,
+              admissionCost: 0,
+              foodCost: 0,
+              menus: '',
+              memo: '요쓰바시역 → 난바역 1정거장 (도보 시 약 10~12분)',
+              mapQuery: 'Nankai Namba Station Osaka'
+            },
+            {
+              id: 'd5-2',
+              time: '09:50~10:35',
+              name: '난바역 → 간사이 공항 제1터미널 이동',
+              category: '이동·숙소',
+              status: '정상 운영',
+              transportCost: 8500,
+              admissionCost: 0,
+              foodCost: 0,
+              menus: '',
+              memo: '난카이 공항급행 8,500원 또는 특급 라피트 12,500원',
+              mapQuery: 'Kansai International Airport Terminal 1'
+            },
+            {
+              id: 'd5-3',
+              time: '10:35~12:55',
+              name: '출국 수속·면세점 쇼핑 및 대구행 탑승',
+              category: '이동·숙소',
+              status: '정상 운영',
+              transportCost: 0,
+              admissionCost: 0,
+              foodCost: 0,
+              menus: '',
+              memo: 'TW316 12:55 출발 → 14:25 대구 도착',
+              mapQuery: 'Kansai International Airport'
+            }
+          ]
+        }
+      ]
+    };
+
+    // Built-in fallback Osaka Popular Places DB (used if Gemini API fails)
+    const FALLBACK_OSAKA_DB = [
+      {
+        name: '아라비카 커피 오사카 다이마루 신사이바시 (% Arabica)',
+        jpName: '% ARABICA Osaka Daimaru Shinsaibashi',
+        area: '신사이바시',
+        category: '감성 카페',
+        status: '1/1 휴무·12/31 단축',
+        menus: '교토 라떼 5,500원, 카페라떼 5,000원, 아메리카노 4,500원',
+        transportCost: 0,
+        admissionCost: 0,
+        foodCost: 5500,
+        description: '교토에서 유명한 화이트 미니멀 감성 스페셜티 커피 (다이마루 백화점 휴무일 주의)'
+      },
+      {
+        name: '하브스 다이마루 우메다점 (HARBS)',
+        jpName: 'HARBS 大丸梅田店',
+        area: '우메다',
+        category: '감성 카페',
+        status: '1/1 휴무·12/31 단축',
+        menus: '밀크레이프 케이크 8,500원, 스트로베리 케이크 9,000원, 홍차·커피 6,000원',
+        transportCost: 2000,
+        admissionCost: 0,
+        foodCost: 14500,
+        description: '생과일이 듬뿍 들어간 일본 대표 수제 케이크 전문점'
+      },
+      {
+        name: '하루카스 300 전망대 (아베노 하루카스)',
+        jpName: 'ハルカス300 展望台',
+        area: '덴노지',
+        category: '관광·사진',
+        status: '연중무휴 (09:00~22:00)',
+        menus: '성인 입장권 16,500원 (스카이 가든 300 카페 음료 5,000원~7,000원)',
+        transportCost: 2000,
+        admissionCost: 16500,
+        foodCost: 0,
+        description: '오사카 시내를 360도 파노라마로 감상하는 초고층 전망대'
+      },
+      {
+        name: '규카츠 모토무라 난바점',
+        jpName: '牛かつ もと村 難波店',
+        area: '난바',
+        category: '맛집',
+        status: '연중무휴·당일 확인',
+        menus: '규카츠 정식(130g) 13,500원~16,000원, 더블(260g) 21,500원~24,000원',
+        transportCost: 0,
+        admissionCost: 0,
+        foodCost: 16000,
+        description: '개인 화로에 직접 구워 먹는 오사카 인기 규카츠 전문점 (22:00 마감)'
+      },
+      {
+        name: '치보 도톤보리 빌딩점 (千房)',
+        jpName: '千房 道頓堀ビル店',
+        area: '도톤보리',
+        category: '맛집',
+        status: '연중무휴·당일 확인',
+        menus: '도톤보리야키 15,000원, 부타타마 오코노미야키 11,500원, 야키소바 11,000원',
+        transportCost: 0,
+        admissionCost: 0,
+        foodCost: 15000,
+        description: '오사카를 대표하는 정통 철판 오코노미야키 전문점'
+      },
+      {
+        name: '오사카성 공원 (외부 산책)',
+        jpName: '大阪城公園',
+        area: '오사카성',
+        category: '관광·사진',
+        status: '공원 상시 개방 (천수각 12/28~1/1 휴무)',
+        menus: '천수각 외부 포토스팟 산책',
+        transportCost: 2000,
+        admissionCost: 0,
+        foodCost: 0,
+        description: '연말연시 천수각 내부는 휴무이지만 공원 산책과 외부 사진 촬영은 가능'
+      },
+      {
+        name: '헵파이브 대관람차 (HEP FIVE)',
+        jpName: 'HEP FIVE 観覧車',
+        area: '우메다',
+        category: '관광·사진',
+        status: '12/31 단축·1/1 휴무 가능',
+        menus: '대관람차 탑승권 5,000원',
+        transportCost: 2000,
+        admissionCost: 5000,
+        foodCost: 0,
+        description: '우메다 한복판의 빨간 대관람차, 야경 데이트 명소'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & URL TRIP ID
+    // =========================================================================
+    let tripData = structuredClone(DEFAULT_TRIP_DATA);
+    let activeTab = 'all'; // 'all', '1', '2', '3', '4', '5', 'budget'
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudConnected = false;
+    let confirmCallback = null;
+
+    // Resolve shared tripId from URL query (?trip=...) or default
+    const urlParams = new URLSearchParams(window.location.search);
+    const tripId = urlParams.get('trip') || 'osaka-2026-main';
+
+    // =========================================================================
+    // 3. FIREBASE INITIALIZATION & REALTIME SYNC
+    // =========================================================================
+    const syncDot = document.getElementById('sync-dot');
+    const syncText = document.getElementById('sync-text');
+
+    function setSyncStatus(state, message) {
+      syncText.textContent = message;
+      syncDot.className = 'w-2 h-2 rounded-full ' + (
+        state === 'online' ? 'bg-emerald-500' :
+        state === 'saving' ? 'bg-amber-400 animate-pulse' :
+        'bg-stone-400'
+      );
+    }
+
+    async function initFirebase() {
+      try {
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const hasConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
+
+        if (!hasConfig) {
+          setSyncStatus('offline', '로컬 모드 (실시간 클라우드 미연결)');
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        // RULE 3: Auth BEFORE Firestore queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        // RULE 1: Strict public data path for shared collaborative trip
+        const tripDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'osaka_trips', tripId);
+
+        onSnapshot(
+          tripDocRef,
+          (snapshot) => {
+            isCloudConnected = true;
+            if (snapshot.exists()) {
+              const remoteData = snapshot.data();
+              if (remoteData && Array.isArray(remoteData.days)) {
+                tripData = remoteData;
+                renderAll();
+              }
+            } else {
+              // Seed initial data on first visit
+              saveTripToCloud(true);
+            }
+            setSyncStatus('online', `실시간 동기화 중 (ID: ${tripId})`);
+          },
+          (error) => {
+            console.error('Firestore snapshot error:', error);
+            setSyncStatus('offline', '오프라인 모드 (동기화 오류)');
+          }
+        );
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        setSyncStatus('offline', '로컬 모드');
+      }
+    }
+
+    async function saveTripToCloud(silent = false) {
+      if (!db || !currentUser) {
+        if (!silent) showToast('로컬 상태에 반영되었습니다.');
+        return;
+      }
+      try {
+        setSyncStatus('saving', '저장 중...');
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const tripDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'osaka_trips', tripId);
+        await setDoc(tripDocRef, {
+          ...tripData,
+          updatedAt: new Date().toISOString()
+        });
+        setSyncStatus('online', `실시간 동기화 중 (ID: ${tripId})`);
+        if (!silent) showToast('일정이 저장되어 실시간 동기화되었습니다!');
+      } catch (err) {
+        console.error('Save error:', err);
+        setSyncStatus('offline', '저장 실패 (네트워크 확인)');
+        showToast('클라우드 저장 중 오류가 발생했습니다.', true);
+      }
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS (Toast, Confirm Modal, Formatting, Badges)
+    // =========================================================================
+    function showToast(msg, isError = false) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-2xl shadow-lg text-sm font-medium text-center transition-all duration-300 ${
+        isError ? 'bg-rose-600 text-white' : 'bg-stone-900 text-white'
+      }`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+    document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirmModal();
+    });
+
+    function formatKRW(num) {
+      return Number(num).toLocaleString('ko-KR') + '원';
+    }
+
+    function getCategoryBadgeStyle(category) {
+      switch (category) {
+        case '감성 카페': return 'bg-rose-100 text-rose-800 border-rose-200';
+        case '맛집': return 'bg-amber-100 text-amber-800 border-amber-200';
+        case '관광·사진': return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+        case '쇼핑': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        default: return 'bg-slate-100 text-slate-700 border-slate-200';
+      }
+    }
+
+    function getStatusBadgeStyle(status) {
+      if (!status) return 'bg-stone-100 text-stone-600 border-stone-200';
+      if (status.includes('확정') || status.includes('24시간') || status.includes('연중무휴')) {
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      }
+      if (status.includes('확인') || status.includes('단축') || status.includes('휴무')) {
+        return 'bg-orange-50 text-orange-700 border-orange-200';
+      }
+      if (status.includes('예약')) {
+        return 'bg-rose-50 text-rose-700 border-rose-200';
+      }
+      return 'bg-stone-100 text-stone-700 border-stone-200';
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // 5. RENDER TABS & MAIN CONTENT
+    // =========================================================================
+    function renderTabs() {
+      const tabs = [
+        { id: 'all', label: '전체보기' },
+        { id: '1', label: '1일차 (12/29)' },
+        { id: '2', label: '2일차 (12/30)' },
+        { id: '3', label: '3일차 (12/31)' },
+        { id: '4', label: '4일차 (1/1)' },
+        { id: '5', label: '5일차 (1/2)' },
+        { id: 'budget', label: '💰 경비 & 환율' }
+      ];
+
+      const container = document.getElementById('tabs-container');
+      container.innerHTML = tabs.map(t => {
+        const isActive = activeTab === t.id;
+        return `
+          <button type="button" data-tab="${t.id}" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+            isActive
+              ? 'bg-stone-900 text-white shadow-sm'
+              : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+          }">
+            ${t.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderAll() {
+      renderTabs();
+      const main = document.getElementById('main-content');
+      if (activeTab === 'budget') {
+        main.innerHTML = renderBudgetView();
+        bindBudgetEvents();
+      } else {
+        const targetDays = activeTab === 'all'
+          ? tripData.days
+          : tripData.days.filter(d => String(d.dayNum) === activeTab);
+        main.innerHTML = targetDays.map(day => renderDaySection(day)).join('');
+        bindTimelineEvents();
+      }
+    }
+
+    function renderDaySection(day) {
+      const dayIdx = tripData.days.findIndex(d => d.dayNum === day.dayNum);
+      return `
+        <section class="space-y-4">
+          <!-- Day Header -->
+          <div class="flex items-end justify-between border-b border-stone-200 pb-3">
+            <div>
+              <span class="inline-block text-xs font-bold tracking-wider uppercase text-terracotta mb-0.5">DAY ${day.dayNum} · ${escapeHtml(day.dateLabel)}</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900">${escapeHtml(day.title)}</h2>
+            </div>
+            <span class="text-xs font-medium text-stone-400 shrink-0">${day.items.length}개 일정</span>
+          </div>
+
+          <!-- Timeline Cards -->
+          <div class="space-y-3.5">
+            ${day.items.length === 0 ? `
+              <div class="bg-white rounded-2xl border border-dashed border-stone-300 p-8 text-center text-sm text-stone-400">
+                등록된 일정이 없습니다. 아래 버튼으로 장소를 추가해 보세요.
+              </div>
+            ` : day.items.map((item, idx) => renderItemCard(dayIdx, item, idx, day.items.length)).join('')}
+          </div>
+
+          <!-- Add Item Button -->
+          <button type="button" data-add-day="${dayIdx}" class="btn-add-item w-full py-3 rounded-2xl border-2 border-dashed border-stone-300 hover:border-rose-400 hover:bg-rose-50/50 text-stone-500 hover:text-rose-700 text-sm font-semibold transition flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            ${day.dayNum}일차 일정 추가 (장소 검색)
+          </button>
+        </section>
+      `;
+    }
+
+    function renderItemCard(dayIdx, item, idx, total) {
+      const catStyle = getCategoryBadgeStyle(item.category);
+      const statusStyle = getStatusBadgeStyle(item.status);
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery || item.name + ' 오사카')}`;
+      const customPhotoCount = Array.isArray(item.customPhotos) ? item.customPhotos.length : 0;
+
+      // CRITICAL: Never render 0 KRW items
+      const transportHtml = Number(item.transportCost) > 0
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200/70 text-xs font-semibold">🚇 교통비 ${formatKRW(item.transportCost)}</span>`
+        : '';
+      const admissionHtml = Number(item.admissionCost) > 0
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-violet-50 text-violet-800 border border-violet-200/70 text-xs font-semibold">🎟️ 입장료 ${formatKRW(item.admissionCost)}</span>`
+        : '';
+      const foodHtml = Number(item.foodCost) > 0
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/70 text-xs font-semibold">🍽️ 예상 식비 ${formatKRW(item.foodCost)}</span>`
+        : '';
+      const hasCostRow = transportHtml || admissionHtml || foodHtml;
+
+      return `
+        <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-stone-200/80 hover:shadow-md transition">
+          <!-- Top Row: Time & Badges -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-stone-900 text-white text-xs font-bold tracking-wide">
+                ${escapeHtml(item.time)}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${catStyle}">
+                ${escapeHtml(item.category)}
+              </span>
+              ${item.status ? `
+                <span class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${statusStyle}">
+                  ${escapeHtml(item.status)}
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Reorder Controls -->
+            <div class="flex items-center gap-1">
+              <button type="button" data-move-up="${dayIdx}:${idx}" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 disabled:opacity-30 transition" title="위로 이동">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+              </button>
+              <button type="button" data-move-down="${dayIdx}:${idx}" ${idx === total - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 disabled:opacity-30 transition" title="아래로 이동">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Place Name -->
+          <h3 class="text-base sm:text-lg font-extrabold text-stone-900 mb-2 leading-snug">
+            ${escapeHtml(item.name)}
+          </h3>
+
+          <!-- Cost Chips (Only non-zero) -->
+          ${hasCostRow ? `
+            <div class="flex flex-wrap gap-2 mb-3">
+              ${transportHtml}
+              ${admissionHtml}
+              ${foodHtml}
+            </div>
+          ` : ''}
+
+          <!-- Recommended Menus & Prices -->
+          ${item.menus ? `
+            <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/60 mb-2.5">
+              <div class="text-[11px] font-bold text-stone-400 uppercase tracking-wider mb-1">추천 매장 · 대표 메뉴 및 가격</div>
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${escapeHtml(item.menus)}</p>
+            </div>
+          ` : ''}
+
+          <!-- Memo -->
+          ${item.memo ? `
+            <p class="text-xs sm:text-sm text-stone-500 leading-relaxed flex items-start gap-1.5 mb-3.5">
+              <span class="shrink-0 mt-0.5">💡</span>
+              <span>${escapeHtml(item.memo)}</span>
+            </p>
+          ` : '<div class="mb-3"></div>'}
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-stone-100">
+            <button type="button" data-photo="${dayIdx}:${item.id}" class="btn-photo-item inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 text-xs font-bold transition shadow-2xs">
+              <span>📸 장소·음식 사진</span>
+              ${customPhotoCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-amber-600 text-white text-[10px]">+${customPhotoCount}</span>` : ''}
+            </button>
+            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition">
+              <svg class="w-3.5 h-3.5 text-rose-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+              구글맵 열기
+            </a>
+            <button type="button" data-edit="${dayIdx}:${item.id}" class="btn-edit-item inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              장소 검색·수정
+            </button>
+            <button type="button" data-delete="${dayIdx}:${item.id}" class="btn-delete-item ml-auto inline-flex items-center gap-1 px-3 py-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">
+              삭제
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindTimelineEvents() {
+      document.querySelectorAll('.btn-photo-item').forEach(btn => {
+        const [dayIdx, itemId] = btn.dataset.photo.split(':');
+        btn.addEventListener('click', () => openPhotoModal(Number(dayIdx), itemId));
+      });
+
+      document.querySelectorAll('.btn-add-item').forEach(btn => {
+        btn.addEventListener('click', () => openEditModal(Number(btn.dataset.addDay), null));
+      });
+
+      document.querySelectorAll('.btn-edit-item').forEach(btn => {
+        const [dayIdx, itemId] = btn.dataset.edit.split(':');
+        btn.addEventListener('click', () => openEditModal(Number(dayIdx), itemId));
+      });
+
+      document.querySelectorAll('.btn-delete-item').forEach(btn => {
+        const [dayIdx, itemId] = btn.dataset.delete.split(':');
+        btn.addEventListener('click', () => {
+          openConfirmModal('일정 삭제', '이 일정을 정말 삭제하시겠습니까? 공유된 모든 화면에서 즉시 삭제됩니다.', () => {
+            tripData.days[Number(dayIdx)].items = tripData.days[Number(dayIdx)].items.filter(i => i.id !== itemId);
+            renderAll();
+            saveTripToCloud();
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-move-up]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [d, i] = btn.dataset.moveUp.split(':').map(Number);
+          if (i > 0) {
+            const arr = tripData.days[d].items;
+            [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+            renderAll();
+            saveTripToCloud(true);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-move-down]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [d, i] = btn.dataset.moveDown.split(':').map(Number);
+          if (i < arr.length - 1) {
+            const arr = tripData.days[d].items;
+            [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]];
+            renderAll();
+            saveTripToCloud(true);
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 5-B. PHOTO GALLERY MODAL LOGIC (Place & Food Photos + Custom Links)
+    // =========================================================================
+    const photoModal = document.getElementById('photo-modal');
+    let activePhotoTab = 'all'; // 'all' | 'place' | 'food'
+    let activePhotoContext = { dayIdx: 0, itemId: '' };
+
+    function getPhotoInfoForItem(item) {
+      const preset = PHOTO_LIBRARY[item.id];
+      const fallback = CATEGORY_DEFAULT_PHOTOS[item.category] || CATEGORY_DEFAULT_PHOTOS['맛집'];
+      const placeImg = item.placeImg || preset?.placeImg || fallback.placeImg;
+      const foodImg = item.foodImg || preset?.foodImg || fallback.foodImg;
+      const placeCaption = preset?.placeCaption || item.memo || `${item.name} 외관 및 주변 포토존 분위기`;
+      const foodCaption = preset?.foodCaption || item.menus || `${item.name} 대표 메뉴 및 디저트 플레이팅`;
+      const placeSearchQuery = item.mapQuery || `${item.name} 오사카`;
+      const foodSearchQuery = preset?.foodQuery || `${item.name} 대표 메뉴 음식`;
+
+      return {
+        placeImg,
+        foodImg,
+        placeCaption,
+        foodCaption,
+        placeSearchQuery,
+        foodSearchQuery
+      };
+    }
+
+    function openPhotoModal(dayIdx, itemId) {
+      activePhotoContext = { dayIdx, itemId };
+      activePhotoTab = 'all';
+      renderPhotoModalContent();
+      photoModal.classList.remove('hidden');
+      photoModal.classList.add('flex');
+    }
+
+    function closePhotoModal() {
+      photoModal.classList.add('hidden');
+      photoModal.classList.remove('flex');
+    }
+
+    function renderPhotoModalContent() {
+      const { dayIdx, itemId } = activePhotoContext;
+      const day = tripData.days[dayIdx];
+      if (!day) return;
+      const item = day.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const info = getPhotoInfoForItem(item);
+      const badgeEl = document.getElementById('photo-modal-badge');
+      badgeEl.textContent = item.category;
+      badgeEl.className = `px-2 py-0.5 rounded-md text-[11px] font-bold border ${getCategoryBadgeStyle(item.category)}`;
+      document.getElementById('photo-modal-time').textContent = `DAY ${day.dayNum} (${day.dateLabel}) · ${item.time}`;
+      document.getElementById('photo-modal-title').textContent = item.name;
+
+      // Update sub-tab active states
+      document.querySelectorAll('.photo-subtab').forEach(btn => {
+        const isCurrent = btn.dataset.photoTab === activePhotoTab;
+        btn.className = `photo-subtab px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
+          isCurrent
+            ? 'bg-stone-900 text-white shadow-xs'
+            : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+        }`;
+      });
+
+      const googleMapsPhotoUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(info.placeSearchQuery)}`;
+      const googlePlaceImgSearchUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(info.placeSearchQuery + ' 내부 외관')}`;
+      const googleFoodImgSearchUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(info.foodSearchQuery)}`;
+
+      const customPhotos = Array.isArray(item.customPhotos) ? item.customPhotos : [];
+      const showPlace = activePhotoTab === 'all' || activePhotoTab === 'place';
+      const showFood = activePhotoTab === 'all' || activePhotoTab === 'food';
+
+      const placeFallbackUrl = `https://placehold.co/900x540/f5f5f4/44403c?text=${encodeURIComponent(item.name + ' 장소·포토존')}`;
+      const foodFallbackUrl = `https://placehold.co/900x540/fef3c7/78350f?text=${encodeURIComponent(item.name + ' 대표 메뉴·음식')}`;
+
+      const bodyEl = document.getElementById('photo-modal-body');
+      bodyEl.innerHTML = `
+        <!-- Quick Real-Time Google Photo Search Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <a href="${googleMapsPhotoUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200/80 text-xs font-bold transition">
+            <span>🗺️ 구글 지도 실제 사진</span>
+          </a>
+          <a href="${googlePlaceImgSearchUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-200 text-xs font-bold transition">
+            <span>🏛️ 구글 장소 사진 검색</span>
+          </a>
+          <a href="${googleFoodImgSearchUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 text-xs font-bold transition">
+            <span>🍽️ 구글 음식·메뉴 검색</span>
+          </a>
+        </div>
+
+        <!-- Section A: Place & Atmosphere Photo -->
+        ${showPlace ? `
+          <div class="bg-stone-50 rounded-2xl border border-stone-200/80 overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-stone-200/60 flex items-center justify-between bg-white">
+              <span class="text-xs font-extrabold text-stone-800">🏛️ 장소 & 포토존 분위기 사진</span>
+              <a href="${googlePlaceImgSearchUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-indigo-600 hover:underline">더 많은 장소 사진 →</a>
+            </div>
+            <div class="relative aspect-[16/10] bg-stone-200 overflow-hidden">
+              <img src="${escapeHtml(info.placeImg)}" alt="${escapeHtml(item.name)} 장소 사진" onerror="this.onerror=null;this.src='${placeFallbackUrl}';" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-3.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
+              ${escapeHtml(info.placeCaption)}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Section B: Signature Food & Dessert Photo -->
+        ${showFood ? `
+          <div class="bg-amber-50/40 rounded-2xl border border-amber-200/70 overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-amber-200/60 flex items-center justify-between bg-white">
+              <span class="text-xs font-extrabold text-amber-950">🍽️ 대표 음식 & 디저트 사진</span>
+              <a href="${googleFoodImgSearchUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-amber-700 hover:underline">더 많은 메뉴 사진 →</a>
+            </div>
+            <div class="relative aspect-[16/10] bg-amber-100 overflow-hidden">
+              <img src="${escapeHtml(info.foodImg)}" alt="${escapeHtml(item.name)} 음식 사진" onerror="this.onerror=null;this.src='${foodFallbackUrl}';" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-3.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
+              ${escapeHtml(info.foodCaption)}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Custom Saved Photo Links (Synced to Firebase) -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-stone-800">📌 우리가 직접 저장한 참고 사진 (${customPhotos.length}장)</span>
+            <span class="text-[11px] text-stone-400">링크 추가 시 실시간 공유됨</span>
+          </div>
+
+          ${customPhotos.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${customPhotos.map((cp, cpIdx) => `
+                <div class="rounded-xl border border-stone-200 overflow-hidden bg-stone-50 flex flex-col">
+                  <div class="aspect-[16/10] bg-stone-200 relative overflow-hidden">
+                    <img src="${escapeHtml(cp.url)}" alt="${escapeHtml(cp.label || '참고 사진')}" onerror="this.onerror=null;this.src='https://placehold.co/600x400/f5f5f4/57534e?text=%EC%9D%B4%EB%AF%B8%EC%A7%80+%EB%A7%81%ED%81%AC+%EC%97%B4%EA%B8%B0';" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-2.5 flex items-center justify-between gap-2 text-xs">
+                    <a href="${escapeHtml(cp.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-700 hover:underline truncate">
+                      ${escapeHtml(cp.label || '참고 링크 열기')}
+                    </a>
+                    <button type="button" data-remove-custom-photo="${cpIdx}" class="text-rose-500 hover:text-rose-700 font-bold shrink-0 px-1.5 py-0.5 rounded hover:bg-rose-50">
+                      삭제
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <p class="text-xs text-stone-400">인스타그램·블로그에서 찾은 마음에 드는 메뉴/포토존 이미지 주소를 아래에 붙여넣어 저장할 수 있습니다.</p>
+          `}
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <input id="custom-photo-label" type="text" placeholder="설명 (예: 2층 창가 자리)" class="px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            <input id="custom-photo-url" type="url" placeholder="사진 이미지 URL (https://...)" class="px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            <button id="btn-add-custom-photo" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+              + 참고 사진 추가
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Bind sub-tab switches
+      document.querySelectorAll('.photo-subtab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePhotoTab = btn.dataset.photoTab;
+          renderPhotoModalContent();
+        });
+      });
+
+      // Bind add custom photo
+      document.getElementById('btn-add-custom-photo')?.addEventListener('click', () => {
+        const urlInput = document.getElementById('custom-photo-url');
+        const labelInput = document.getElementById('custom-photo-label');
+        const url = urlInput.value.trim();
+        const label = labelInput.value.trim() || '참고 사진';
+        if (!url) {
+          showToast('사진 이미지 URL을 입력해 주세요.', true);
+          return;
+        }
+        if (!Array.isArray(item.customPhotos)) item.customPhotos = [];
+        item.customPhotos.push({ label, url });
+        renderPhotoModalContent();
+        renderAll();
+        saveTripToCloud();
+      });
+
+      // Bind remove custom photo
+      bodyEl.querySelectorAll('[data-remove-custom-photo]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.removeCustomPhoto);
+          if (Array.isArray(item.customPhotos)) {
+            item.customPhotos.splice(idx, 1);
+            renderPhotoModalContent();
+            renderAll();
+            saveTripToCloud();
+          }
+        });
+      });
+    }
+
+    document.getElementById('btn-close-photo-modal').addEventListener('click', closePhotoModal);
+    document.getElementById('btn-footer-close-photo').addEventListener('click', closePhotoModal);
+    photoModal.addEventListener('click', (e) => {
+      if (e.target === photoModal) closePhotoModal();
+    });
+
+    // =========================================================================
+    // 6. BUDGET SUMMARY, EXCHANGE CALCULATOR & CHECKLIST VIEW
+    // =========================================================================
+    function calculateBudget() {
+      let transportTotal = 0;
+      let admissionTotal = 0;
+      let foodTotal = 0;
+
+      tripData.days.forEach(day => {
+        day.items.forEach(item => {
+          let tCost = Number(item.transportCost) || 0;
+          // Adjust airport train cost if rapit mode is selected
+          if (tripData.airportExpressMode === 'rapit') {
+            if (item.id === 'd1-1' && tCost === 10500) tCost = 14500;
+            if (item.id === 'd5-2' && tCost === 8500) tCost = 12500;
+          }
+          transportTotal += tCost;
+          admissionTotal += Number(item.admissionCost) || 0;
+          foodTotal += Number(item.foodCost) || 0;
+        });
+      });
+
+      return {
+        transportTotal,
+        admissionTotal,
+        foodTotal,
+        grandTotal: transportTotal + admissionTotal + foodTotal
+      };
+    }
+
+    function renderBudgetView() {
+      const b = calculateBudget();
+      const isRapit = tripData.airportExpressMode === 'rapit';
+
+      return `
+        <div class="space-y-6">
+          <!-- Budget Summary Card -->
+          <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 class="text-xl font-extrabold text-stone-900">1인 예상 경비 자동 합계</h2>
+                <p class="text-xs text-stone-500 mt-0.5">항공·숙소 및 USJ 입장권 제외 · 100엔=825원 (500원 올림)</p>
+              </div>
+              <!-- Airport Train Toggle -->
+              <div class="inline-flex p-1 rounded-xl bg-stone-100 border border-stone-200">
+                <button type="button" id="toggle-express" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${!isRapit ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'}">
+                  공항급행 (왕복 19,000원)
+                </button>
+                <button type="button" id="toggle-rapit" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isRapit ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'}">
+                  라피트 (왕복 27,000원)
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              ${b.transportTotal > 0 ? `
+                <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200/60">
+                  <div class="text-xs font-bold text-sky-700 mb-1">🚇 총 교통비</div>
+                  <div class="text-xl font-extrabold text-sky-950">${formatKRW(b.transportTotal)}</div>
+                </div>
+              ` : ''}
+              ${b.admissionTotal > 0 ? `
+                <div class="p-4 rounded-2xl bg-violet-50/70 border border-violet-200/60">
+                  <div class="text-xs font-bold text-violet-700 mb-1">🎟️ 총 입장료</div>
+                  <div class="text-xl font-extrabold text-violet-950">${formatKRW(b.admissionTotal)}</div>
+                </div>
+              ` : ''}
+              ${b.foodTotal > 0 ? `
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/60">
+                  <div class="text-xs font-bold text-amber-700 mb-1">🍽️ 예상 식비·카페비</div>
+                  <div class="text-xl font-extrabold text-amber-950">${formatKRW(b.foodTotal)}</div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="p-4 rounded-2xl bg-stone-900 text-white flex items-center justify-between">
+              <span class="text-sm font-semibold text-stone-300">1인 예상 총합 (쇼핑비 별도)</span>
+              <span class="text-2xl font-extrabold">${formatKRW(b.grandTotal)}</span>
+            </div>
+          </section>
+
+          <!-- Yen to KRW Calculator -->
+          <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200/80">
+            <h2 class="text-lg font-extrabold text-stone-900 mb-1">💴 간이 엔화 → 원화 계산기</h2>
+            <p class="text-xs text-stone-500 mb-4">현지에서 가격표 볼 때 바로 계산해 보세요.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">일본 엔화 (JPY)</label>
+                <div class="relative">
+                  <input id="calc-jpy" type="number" min="0" value="1000" class="w-full px-4 py-3 rounded-xl border border-stone-200 text-lg font-bold focus:outline-none focus:ring-2 focus:ring-stone-400" />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-stone-400">엔</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">적용 환율 (100엔당 원화)</label>
+                <div class="flex items-center gap-2">
+                  <input id="calc-rate" type="number" min="100" step="5" value="825" class="w-28 px-3 py-3 rounded-xl border border-stone-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-stone-400" />
+                  <label class="inline-flex items-center gap-2 text-xs font-semibold text-stone-700 cursor-pointer select-none">
+                    <input id="calc-round" type="checkbox" checked class="w-4 h-4 rounded accent-rose-600" />
+                    500원 단위 올림
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 p-4 rounded-2xl bg-rose-50 border border-rose-200/70 flex items-center justify-between">
+              <span class="text-xs font-bold text-rose-700">한국 돈 환산 금액</span>
+              <span id="calc-result" class="text-2xl font-extrabold text-rose-900">8,500원</span>
+            </div>
+          </section>
+
+          <!-- Year-End Checklist -->
+          <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200/80">
+            <h2 class="text-lg font-extrabold text-stone-900 mb-3">⚠️ 12/29 ~ 1/2 연말연시 핵심 주의사항</h2>
+            <ul class="space-y-2.5 text-sm text-stone-700">
+              <li class="flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-xs font-bold shrink-0 mt-0.5">휴무</span>
+                <span><strong>오사카성 천수각(12/28~1/1)</strong>, 고자부네 놀잇배(12/28~1/4), 덴노지 동물원 등은 휴무이므로 오사카 주유패스는 구매하지 않는 것이 유리합니다.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold shrink-0 mt-0.5">교체</span>
+                <span><strong>도톤보리 글리코상 간판</strong>은 교체 작업 중이므로 에비스바시 대신 네온사인이 예쁜 호젠지 요코초 골목 산책을 추천합니다.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold shrink-0 mt-0.5">예약</span>
+                <span><strong>카니도라쿠 도톤보리</strong>는 1/1에 중점·동점이 휴무이며 <strong>본점만 11:00~21:00 단축 영업</strong>합니다. 반드시 본점으로 사전 예약하세요.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0 mt-0.5">카페</span>
+                <span>1/1 새해 첫날에는 백화점과 개인 감성 카페 대다수가 휴무입니다. <strong>SÖT COFFEE(16시 마감)</strong>는 15시 이전 방문을 권장합니다.</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      `;
+    }
+
+    function bindBudgetEvents() {
+      document.getElementById('toggle-express')?.addEventListener('click', () => {
+        tripData.airportExpressMode = 'express';
+        renderAll();
+        saveTripToCloud(true);
+      });
+      document.getElementById('toggle-rapit')?.addEventListener('click', () => {
+        tripData.airportExpressMode = 'rapit';
+        renderAll();
+        saveTripToCloud(true);
+      });
+
+      const jpyEl = document.getElementById('calc-jpy');
+      const rateEl = document.getElementById('calc-rate');
+      const roundEl = document.getElementById('calc-round');
+      const resEl = document.getElementById('calc-result');
+
+      function updateCalc() {
+        const jpy = Number(jpyEl.value) || 0;
+        const rate = Number(rateEl.value) || 825;
+        let krw = (jpy / 100) * rate;
+        if (roundEl.checked && krw > 0) {
+          krw = Math.ceil(krw / 500) * 500;
+        } else {
+          krw = Math.round(krw);
+        }
+        resEl.textContent = formatKRW(krw);
+      }
+
+      jpyEl?.addEventListener('input', updateCalc);
+      rateEl?.addEventListener('input', updateCalc);
+      roundEl?.addEventListener('change', updateCalc);
+      updateCalc();
+    }
+
+    // =========================================================================
+    // 7. SEARCH & EDIT MODAL LOGIC (Gemini API JSON + Fallback DB/Nominatim)
+    // =========================================================================
+    const editModal = document.getElementById('edit-modal');
+    const searchInput = document.getElementById('place-search-input');
+    const searchStatus = document.getElementById('search-status');
+    const searchStatusText = document.getElementById('search-status-text');
+    const searchResultsEl = document.getElementById('search-results');
+
+    function openEditModal(dayIdx, itemId) {
+      document.getElementById('form-day-index').value = dayIdx;
+      document.getElementById('form-item-id').value = itemId || '';
+      searchInput.value = '';
+      searchResultsEl.innerHTML = '';
+      searchResultsEl.classList.add('hidden');
+      searchStatus.classList.add('hidden');
+
+      if (itemId) {
+        const item = tripData.days[dayIdx].items.find(i => i.id === itemId);
+        document.getElementById('modal-title').textContent = `${tripData.days[dayIdx].dayNum}일차 장소 검색 및 수정`;
+        document.getElementById('form-name').value = item.name || '';
+        document.getElementById('form-time').value = item.time || '';
+        document.getElementById('form-category').value = item.category || '맛집';
+        document.getElementById('form-status').value = item.status || '';
+        document.getElementById('form-transport').value = item.transportCost || '';
+        document.getElementById('form-admission').value = item.admissionCost || '';
+        document.getElementById('form-food').value = item.foodCost || '';
+        document.getElementById('form-menus').value = item.menus || '';
+        document.getElementById('form-memo').value = item.memo || '';
+        document.getElementById('form-map-query').value = item.mapQuery || '';
+      } else {
+        document.getElementById('modal-title').textContent = `${tripData.days[dayIdx].dayNum}일차 새 일정 추가`;
+        document.getElementById('form-name').value = '';
+        document.getElementById('form-time').value = '14:00~16:00';
+        document.getElementById('form-category').value = '감성 카페';
+        document.getElementById('form-status').value = '당일 확인';
+        document.getElementById('form-transport').value = '';
+        document.getElementById('form-admission').value = '';
+        document.getElementById('form-food').value = '';
+        document.getElementById('form-menus').value = '';
+        document.getElementById('form-memo').value = '';
+        document.getElementById('form-map-query').value = '';
+      }
+
+      editModal.classList.remove('hidden');
+      editModal.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      editModal.classList.add('hidden');
+      editModal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-close-modal').addEventListener('click', closeEditModal);
+    document.getElementById('btn-cancel-modal').addEventListener('click', closeEditModal);
+
+    document.getElementById('btn-save-modal').addEventListener('click', () => {
+      const name = document.getElementById('form-name').value.trim();
+      const time = document.getElementById('form-time').value.trim();
+      if (!name || !time) {
+        showToast('장소명과 시간은 필수 입력 항목입니다.', true);
+        return;
+      }
+
+      const dayIdx = Number(document.getElementById('form-day-index').value);
+      const itemId = document.getElementById('form-item-id').value;
+
+      const newItem = {
+        id: itemId || `item-${Date.now()}`,
+        time,
+        name,
+        category: document.getElementById('form-category').value,
+        status: document.getElementById('form-status').value.trim(),
+        transportCost: Math.max(0, Number(document.getElementById('form-transport').value) || 0),
+        admissionCost: Math.max(0, Number(document.getElementById('form-admission').value) || 0),
+        foodCost: Math.max(0, Number(document.getElementById('form-food').value) || 0),
+        menus: document.getElementById('form-menus').value.trim(),
+        memo: document.getElementById('form-memo').value.trim(),
+        mapQuery: document.getElementById('form-map-query').value.trim() || `${name} 오사카`,
+        customPhotos: itemId ? (tripData.days[dayIdx].items.find(i => i.id === itemId)?.customPhotos || []) : []
+      };
+
+      if (itemId) {
+        const idx = tripData.days[dayIdx].items.findIndex(i => i.id === itemId);
+        if (idx !== -1) tripData.days[dayIdx].items[idx] = newItem;
+      } else {
+        tripData.days[dayIdx].items.push(newItem);
+      }
+
+      closeEditModal();
+      renderAll();
+      saveTripToCloud();
+    });
+
+    // Gemini API Search with Exponential Backoff + Fallback
+    async function searchOsakaPlaces(query) {
+      if (!query.trim()) {
+        showToast('검색할 오사카 장소 키워드를 입력해 주세요.', true);
+        return;
+      }
+
+      searchStatus.classList.remove('hidden');
+      searchStatusText.textContent = `"${query}" 관련 오사카 장소를 검색 중입니다...`;
+      searchResultsEl.classList.add('hidden');
+      searchResultsEl.innerHTML = '';
+
+      try {
+        const places = await fetchPlacesFromGemini(query);
+        if (places && places.length > 0) {
+          renderSearchResults(places);
+          searchStatus.classList.add('hidden');
+          return;
+        }
+      } catch (err) {
+        // Fallback silently to local DB + Nominatim
+      }
+
+      // Fallback: Built-in DB + OpenStreetMap Nominatim
+      searchStatusText.textContent = '추천 DB 및 지도 검색 결과를 불러오는 중...';
+      const fallbackResults = await fetchPlacesFromFallback(query);
+      searchStatus.classList.add('hidden');
+      renderSearchResults(fallbackResults);
+    }
+
+    async function fetchPlacesFromGemini(query) {
+      const apiKey = ""; // Runtime-provided API key
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const prompt = `오사카 여행자가 "${query}" 키워드로 장소를 검색했습니다. 실제 오사카(난바·신사이바시·우메다·호리에·나카자키초·덴노지 등)에 있는 관련 장소 후보 4~5개를 찾아 JSON 배열로 반환해 주세요.
+조건:
+- 숙소 기준은 신사이바시 요쓰바시역입니다. 도보 이동이면 transportCost는 0으로, 지하철 이동이면 2000~3500으로 설정하세요.
+- 모든 가격(menus, foodCost, admissionCost)은 100엔 = 825원 기준 500원 단위로 올림한 한국 원화로 표기하세요.
+- status에는 12/29~1/2 연말연시 영업 특징(예: 연중무휴, 1/1 휴무 주의, 당일 확인, 12/31 단축 영업 등)을 짧게 적으세요.
+- category는 반드시 "맛집", "감성 카페", "관광·사진", "쇼핑", "이동·숙소" 중 하나여야 합니다.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                name: { type: "STRING" },
+                jpName: { type: "STRING" },
+                area: { type: "STRING" },
+                category: { type: "STRING" },
+                status: { type: "STRING" },
+                menus: { type: "STRING" },
+                transportCost: { type: "NUMBER" },
+                admissionCost: { type: "NUMBER" },
+                foodCost: { type: "NUMBER" },
+                description: { type: "STRING" }
+              },
+              required: ["name", "area", "category", "status", "menus", "transportCost", "admissionCost", "foodCost", "description"]
+            }
+          }
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty response');
+          return JSON.parse(text);
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    async function fetchPlacesFromFallback(query) {
+      const q = query.toLowerCase();
+      const matched = FALLBACK_OSAKA_DB.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.jpName.toLowerCase().includes(q) ||
+        p.area.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q)
+      );
+
+      // Also try OpenStreetMap Nominatim for real Osaka places
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query + ' Osaka Japan')}&limit=3`);
+        if (res.ok) {
+          const osmData = await res.json();
+          osmData.forEach(item => {
+            const shortName = item.display_name.split(',')[0];
+            if (!matched.some(m => m.name.includes(shortName))) {
+              matched.push({
+                name: shortName,
+                jpName: item.display_name.split(',').slice(0, 2).join(', '),
+                area: '오사카',
+                category: '관광·사진',
+                status: '당일 영업 확인 필요',
+                menus: '현장 메뉴 및 가격 확인',
+                transportCost: 2000,
+                admissionCost: 0,
+                foodCost: 0,
+                description: item.display_name
+              });
+            }
+          });
+        }
+      } catch (e) {
+        // Ignore OSM errors
+      }
+
+      return matched.length > 0 ? matched : FALLBACK_OSAKA_DB.slice(0, 4);
+    }
+
+    function renderSearchResults(places) {
+      searchResultsEl.classList.remove('hidden');
+      if (!places || places.length === 0) {
+        searchResultsEl.innerHTML = `<p class="text-xs text-stone-500 p-2">검색 결과가 없습니다. 다른 키워드로 검색해 보세요.</p>`;
+        return;
+      }
+
+      searchResultsEl.innerHTML = places.map((p, idx) => `
+        <button type="button" data-pick-place="${idx}" class="w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100/50 border border-rose-200/70 transition group">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+            <span class="font-bold text-sm text-stone-900 group-hover:text-rose-800">${escapeHtml(p.name)}</span>
+            <div class="flex items-center gap-1">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${getCategoryBadgeStyle(p.category)}">${escapeHtml(p.category)}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-stone-100 text-stone-600">${escapeHtml(p.area || '오사카')}</span>
+            </div>
+          </div>
+          <p class="text-xs text-stone-600 mb-1">${escapeHtml(p.description || '')}</p>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-stone-500">
+            <span class="font-semibold text-rose-700">${escapeHtml(p.status)}</span>
+            ${p.menus ? `<span>· ${escapeHtml(p.menus)}</span>` : ''}
+            ${Number(p.transportCost) > 0 ? `<span>· 교통비 ${formatKRW(p.transportCost)}</span>` : ''}
+          </div>
+        </button>
+      `).join('');
+
+      searchResultsEl.querySelectorAll('[data-pick-place]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = places[Number(btn.dataset.pickPlace)];
+          document.getElementById('form-name').value = picked.name || '';
+          const validCats = ['맛집', '감성 카페', '관광·사진', '쇼핑', '이동·숙소'];
+          document.getElementById('form-category').value = validCats.includes(picked.category) ? picked.category : '맛집';
+          document.getElementById('form-status').value = picked.status || '당일 확인';
+          document.getElementById('form-transport').value = Number(picked.transportCost) > 0 ? picked.transportCost : '';
+          document.getElementById('form-admission').value = Number(picked.admissionCost) > 0 ? picked.admissionCost : '';
+          document.getElementById('form-food').value = Number(picked.foodCost) > 0 ? picked.foodCost : '';
+          document.getElementById('form-menus').value = picked.menus || '';
+          document.getElementById('form-memo').value = picked.description || '';
+          document.getElementById('form-map-query').value = picked.jpName || `${picked.name} 오사카`;
+          showToast(`"${picked.name}" 정보가 입력되었습니다. 저장을 눌러 확정하세요!`);
+        });
+      });
+    }
+
+    document.getElementById('btn-run-search').addEventListener('click', () => searchOsakaPlaces(searchInput.value));
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        searchOsakaPlaces(searchInput.value);
+      }
+    });
+
+    // =========================================================================
+    // 8. TOP ACTION BUTTONS (Share Link, Export HTML, Reset)
+    // =========================================================================
+    document.getElementById('btn-share-link').addEventListener('click', () => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?trip=${encodeURIComponent(tripId)}`;
+      const tempInput = document.createElement('input');
+      tempInput.value = shareUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('공유 링크가 복사되었습니다! 여자친구에게 보내 함께 수정해 보세요.');
+    });
+
+    document.getElementById('btn-reset-trip').addEventListener('click', () => {
+      openConfirmModal(
+        '일정 초기화',
+        '모든 수정 내역을 되돌리고 처음 4박 5일 기본 일정으로 초기화할까요?',
+        () => {
+          tripData = structuredClone(DEFAULT_TRIP_DATA);
+          renderAll();
+          saveTripToCloud();
+          showToast('기본 일정으로 초기화되었습니다.');
+        }
+      );
+    });
+
+    document.getElementById('btn-export-html').addEventListener('click', () => {
+      try {
+        const htmlContent = document.documentElement.outerHTML;
+        const blob = new Blob(['<!DOCTYPE html>\n' + htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `osaka_trip_2026_${tripId}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('현재 일정이 HTML 파일로 저장되었습니다!');
+      } catch (err) {
+        showToast('HTML 저장 중 오류가 발생했습니다.', true);
+      }
+    });
+
+    // =========================================================================
+    // 9. BOOTSTRAP APP
+    // =========================================================================
+    renderAll();
+    initFirebase();
+  </script>
+</body>
+</html>
